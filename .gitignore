@@ -1,0 +1,10 @@
+.env
+.DS_Store
+*.pyc
+node_modules/
+logs/
+obdiag_*/
+tmp/
+**/data/training/*
+models/
+data/*bak/

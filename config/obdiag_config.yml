@@ -1,0 +1,35 @@
+obcluster:
+  ob_cluster_name: obcluster
+  db_host: 127.0.0.1
+  db_port: '2883'
+  tenant_sys:
+    user: root@sys
+    password: '<OB_ROOT_PASSWORD>'
+  servers:
+    nodes:
+    - namespace: oceanbase
+      ssh_type: "kubernetes"
+      pod_name: obcluster-1-zone1-<POD_SUFFIX>
+      container_name: observer
+      home_path: /home/admin/oceanbase
+      data_dir: /home/admin/oceanbase/store
+      redo_dir: /home/admin/oceanbase/store
+      ip: <NODE1_IP>
+    - namespace: oceanbase
+      ssh_type: "kubernetes"
+      pod_name: obcluster-1-zone2-<POD_SUFFIX>
+      container_name: observer
+      home_path: /home/admin/oceanbase
+      data_dir: /home/admin/oceanbase/store
+      redo_dir: /home/admin/oceanbase/store
+      ip: <NODE2_IP>
+    - namespace: oceanbase
+      ssh_type: "kubernetes"
+      pod_name: obcluster-1-zone3-<POD_SUFFIX>
+      container_name: observer
+      home_path: /home/admin/oceanbase
+      data_dir: /home/admin/oceanbase/store
+      redo_dir: /home/admin/oceanbase/store
+      ip: <NODE3_IP>
+    global:
+      kubernetes_config_file: "~/.kube/config"
